@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,19 +20,14 @@ body {
 
 [hidden] { display: none !important; }
 
-.fade-in {
-    animation: fadeSlide 1.2s ease-out;
-}
+.fade-in { animation: fadeSlide 1.2s ease-out; }
 
 @keyframes fadeSlide {
     from { opacity: 0; transform: translateY(-30px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-.page {
-    position: relative;
-    min-height: 100vh;
-}
+.page { position: relative; min-height: 100vh; }
 
 .background-collage {
     position: fixed;
@@ -93,6 +87,11 @@ button {
 button:hover {
     background: white;
     color: black;
+}
+
+button:focus-visible {
+    outline: 3px solid #e8c77e;
+    outline-offset: 5px;
 }
 
 .option-buttons {
@@ -184,8 +183,7 @@ button:hover {
     animation: musicFade 1s ease-out;
 }
 
-#prof-video,
-#second-video {
+#prof-video, #second-video {
     width: 100%;
     max-height: 65vh;
     display: block;
@@ -369,35 +367,84 @@ button:hover {
     margin-bottom: 35px;
 }
 
+/* INTERACTIVE FELLOWSHIP CARDS */
+
 .squad-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 22px;
+    gap: 25px;
+    perspective: 1000px;
 }
 
 .squad-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     background: linear-gradient(145deg, #493522, #241910 75%);
     border: 2px solid #876332;
-    padding: 25px 20px;
+    padding: 35px 20px 30px;
     box-shadow: 0 8px 20px rgba(0,0,0,.5);
-    transition: .25s;
+    transition: transform .4s ease, border-color .4s ease,
+                box-shadow .4s ease, background .4s ease;
+    cursor: pointer;
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.squad-card::before {
+    content: "";
+    position: absolute;
+    inset: -100%;
+    z-index: -1;
+    background: linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(255,224,157,.12) 50%,
+        transparent 60%
+    );
+    transform: translateX(-100%);
+    transition: transform .8s ease;
+}
+
+.squad-card:hover::before {
+    transform: translateX(100%);
 }
 
 .squad-card:hover {
-    transform: translateY(-5px);
-    border-color: #d5b36a;
-    background: linear-gradient(145deg, #5a4229, #302016);
+    transform: translateY(-12px) scale(1.025);
+    border-color: #e4c47d;
+    background: linear-gradient(145deg, #60472c, #302016);
+    box-shadow: 0 15px 35px rgba(0,0,0,.7), 0 0 20px rgba(213,179,106,.2);
+}
+
+.squad-card:active {
+    transform: translateY(-5px) scale(.99);
+}
+
+.squad-card:focus-visible {
+    outline: 3px solid #e8c77e;
+    outline-offset: 5px;
 }
 
 .squad-card .crest {
-    font-size: 38px;
-    margin-bottom: 10px;
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: #d5b36a;
+    transition: transform .5s ease, text-shadow .5s ease;
+}
+
+.squad-card:hover .crest {
+    transform: scale(1.2) rotate(-8deg);
+    text-shadow: 0 0 20px rgba(213,179,106,.7);
 }
 
 .squad-card h3 {
-    font-size: 24px;
+    font-size: 28px;
     color: #e0c487;
-    margin: 8px 0;
+    margin: 10px 0;
 }
 
 .squad-card .rank {
@@ -411,6 +458,232 @@ button:hover {
     font-size: 16px;
     line-height: 1.6;
     color: #d0c1a2;
+}
+
+.card-open-hint {
+    margin-top: auto;
+    padding-top: 15px;
+    font-size: 12px;
+    color: #a98a50;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: letter-spacing .3s ease, color .3s ease;
+}
+
+.squad-card:hover .card-open-hint {
+    letter-spacing: 5px;
+    color: #f0d99f;
+}
+
+/* BAT IMAGE REVEAL */
+
+#comic-reveal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #000;
+}
+
+#comic-reveal[hidden] {
+    display: none !important;
+}
+
+.comic-bat {
+    width: min(75vw, 650px);
+    height: min(75vw, 650px);
+    max-height: 75vh;
+    object-fit: contain;
+    will-change: transform;
+}
+
+/* CHARACTER DOSSIERS */
+
+#character-dossier {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(7px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    animation: dossierFade .35s ease-out;
+}
+
+@keyframes dossierFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.dossier-panel {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 45px;
+    background:
+        linear-gradient(rgba(39,27,17,.94), rgba(25,17,11,.98)),
+        repeating-linear-gradient(45deg, #493522, #493522 10px, #302016 10px, #302016 20px);
+    border: 4px double #bd9852;
+    box-shadow: 0 20px 70px rgba(0,0,0,.8), 0 0 30px rgba(213,179,106,.12);
+    animation: dossierEnter .5s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes dossierEnter {
+    from { transform: translateY(30px) scale(.96); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.dossier-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: 1px solid #a27b38;
+    color: #e0c487;
+    padding: 8px 15px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    margin: 0;
+}
+
+.dossier-close:hover {
+    background: #a27b38;
+    color: #17110c;
+}
+
+.dossier-crest {
+    font-size: 75px;
+    color: #d5b36a;
+    margin: 10px 0;
+    text-shadow: 0 0 25px rgba(213,179,106,.25);
+    animation: crestAppear .8s ease-out;
+}
+
+@keyframes crestAppear {
+    from { transform: scale(.5) rotate(-20deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.dossier-eyebrow {
+    color: #a98a50;
+    letter-spacing: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.dossier-name {
+    color: #e8d09b;
+    font-size: clamp(38px, 7vw, 60px);
+    letter-spacing: 5px;
+    margin: 12px 0;
+    text-shadow: 3px 4px 8px black;
+}
+
+.dossier-title {
+    color: #c09a54;
+    font-size: 17px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.dossier-divider {
+    border: none;
+    border-top: 1px solid #947039;
+    margin: 30px auto;
+    max-width: 500px;
+}
+
+.dossier-description {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #dfcfaa;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.dossier-section-title {
+    color: #d5b36a;
+    font-size: 20px;
+    letter-spacing: 4px;
+    margin: 35px 0 20px;
+}
+
+.dossier-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.dossier-stat {
+    background: rgba(0,0,0,.25);
+    border: 1px solid #70512c;
+    padding: 17px 12px;
+    text-align: left;
+}
+
+.dossier-stat-label {
+    display: block;
+    color: #a98a50;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.dossier-stat-value {
+    color: #e8d5aa;
+    font-size: 17px;
+}
+
+.dossier-ability {
+    max-width: 600px;
+    margin: 12px auto;
+    padding: 17px;
+    text-align: left;
+    background: rgba(0,0,0,.25);
+    border-left: 3px solid #a27b38;
+}
+
+.dossier-ability h4 {
+    color: #e0c487;
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.dossier-ability p {
+    color: #c9b994;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.dossier-quote {
+    margin: 35px auto 10px;
+    max-width: 600px;
+    color: #b9a47b;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.dossier-return {
+    margin-top: 30px;
+    border: 1px solid #a27b38;
+    color: #e0c487;
+    font-family: Georgia, serif;
+}
+
+.dossier-return:hover {
+    background: #a27b38;
+    color: #17110c;
 }
 
 .squad-banner {
@@ -502,37 +775,109 @@ button:hover {
     margin-top: 20px;
 }
 
-.song-home-button {
-    animation: fadeSlide 1s ease-out;
+.song-home-button { animation: fadeSlide 1s ease-out; }
+
+#final-video {
+    width: 100%;
+    max-width: 650px;
+    max-height: 65vh;
+    display: block;
+    margin: 25px auto;
+    background: black;
+}
+
+/* FINAL PAGE */
+
+#final-page {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(0,0,0,.92), rgba(12,8,5,.97)),
+        repeating-linear-gradient(
+            90deg,
+            #292017 0px,
+            #34271a 35px,
+            #201810 70px
+        );
+    color: #e8d5aa;
+    font-family: Georgia, 'Times New Roman', serif;
+    text-align: center;
+}
+
+#final-page[hidden] {
+    display: none !important;
+}
+
+.final-page-content {
+    width: 100%;
+    max-width: 900px;
+    padding: 60px 25px;
+    animation: finalPageAppear 3s ease-out;
+}
+
+@keyframes finalPageAppear {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.final-page-ornament {
+    color: #a27b38;
+    font-size: clamp(20px, 4vw, 35px);
+    letter-spacing: 5px;
+    margin: 25px 0;
+}
+
+.final-page-content h1 {
+    color: #e0c487;
+    font-size: clamp(38px, 8vw, 85px);
+    letter-spacing: 5px;
+    line-height: 1.2;
+    text-shadow: 3px 4px 12px black;
+    margin: 25px 0;
+}
+
+.final-page-content p {
+    color: #c4a96f;
+    font-size: clamp(17px, 3vw, 23px);
+    letter-spacing: 3px;
+    font-style: italic;
+}
+
+.final-page-status {
+    color: #a98a50;
+    font-size: 15px;
+    letter-spacing: 4px;
+    margin-top: 45px;
+    text-transform: uppercase;
 }
 
 @media (max-width: 700px) {
     h1 { font-size: 42px; }
-
     .music-message { font-size: 21px; }
-
     .image-viewer { padding: 15px; }
-
     .viewer-content { gap: 10px; }
-
-    .viewer-image {
-        max-width: 65vw;
-        max-height: 70vh;
-    }
-
-    .viewer-arrow {
-        font-size: 24px;
-        padding: 8px 12px;
-    }
-
-    .medieval-topbar {
-        flex-direction: column;
-        gap: 10px;
-    }
-
+    .viewer-image { max-width: 65vw; max-height: 70vh; }
+    .viewer-arrow { font-size: 24px; padding: 8px 12px; }
+    .medieval-topbar { flex-direction: column; gap: 10px; }
     .medieval-hero { padding: 45px 15px; }
-
     .song-content { padding: 35px 15px; }
+    .dossier-panel { padding: 45px 18px 25px; }
+    .dossier-stats { grid-template-columns: 1fr; }
+    .dossier-name { letter-spacing: 2px; }
+    .comic-bat { width: 85vw; height: 85vw; }
 }
 </style>
 </head>
@@ -587,19 +932,9 @@ button:hover {
     <h2>Which would you like to examine?</h2>
 
     <div class="option-buttons">
-
-        <button data-next="library-screen">
-            Library
-        </button>
-
-        <button data-next="history-screen" id="history-option" hidden>
-            History
-        </button>
-
-        <button data-next="music-screen" id="music-option" hidden>
-            Music
-        </button>
-
+        <button data-next="library-screen">Library</button>
+        <button data-next="history-screen" id="history-option" hidden>History</button>
+        <button data-next="music-screen" id="music-option" hidden>Music</button>
     </div>
 </section>
 
@@ -686,10 +1021,7 @@ button:hover {
 
 <section id="history-screen" class="story-screen" hidden>
 <h2>HISTORY</h2>
-<p>I first met sam in choir my freshman year. We didn't talk much, but we did talk about cubing. After that interaction, I didn't really talk to him for the
-    rest of the year. Anyway, after freshman year, I was seated next to him for softmore year. We were able to talk a lot more, and I would say between Madrigals, and me
-    asking him to join A Capella, we became good friends. So you can imagine my excitement when I pulled his name from the list of people for secret santa.
-</p>
+<p>I first met sam in choir my freshman year. We didn't talk much, but we did talk about cubing. After that interaction, I didn't really talk to him for the rest of the year. Anyway, after freshman year, I was seated next to him for softmore year. We were able to talk a lot more, and I would say between Madrigals, and me asking him to join A Capella, we became good friends. So you can imagine my excitement when I pulled his name from the list of people for secret santa.</p>
 <button data-next="choice-screen">← Back</button>
 </section>
 
@@ -745,13 +1077,11 @@ Your browser does not support this video.
 
     <div class="medieval-intro">
         <p>Hear ye, hear ye!</p>
-
         <p>
             Under the roof of Erickson's hall, lies a fellowship greater than all.
             Hark how the wags abraud do call each other forth to rambling, and come hither to listen near of the songs we boast of sharing.
             For beyond the noise of the yonder parts, lies the land of el basses, where that fellowship will be forever persuasive.
         </p>
-
         <p>Enter the Madrasquad.</p>
     </div>
 
@@ -767,34 +1097,31 @@ Those who have earned their place within the fellowship.
 
 <div class="squad-grid">
 
-<article class="squad-card">
-<div class="crest">⚔</div>
-<div class="rank">The Founder</div>
-<h3>Lucas</h3>
-<p>
-Keeper of the realm and architect of the Madrasquad.
-Responsible for its existence and the style direction.
-</p>
+<article class="squad-card" tabindex="0" role="button"
+aria-label="Inspect Lucas, the Founder" data-character="lucas">
+    <div class="crest">⚔</div>
+    <div class="rank">The Founder</div>
+    <h3>Lucas</h3>
+    <p>Keeper of the realm and architect of the Madrasquad. Responsible for its existence and the style direction.</p>
+    <div class="card-open-hint">Inspect Dossier ↗</div>
 </article>
 
-<article class="squad-card">
-<div class="crest">♛</div>
-<div class="rank">Prince</div>
-<h3>Sam</h3>
-<p>
-A distinguished warrior whose humor abilities
-remain the subject of the town.
-</p>
+<article class="squad-card" tabindex="0" role="button"
+aria-label="Inspect Sam, the Prince" data-character="sam">
+    <div class="crest">♛</div>
+    <div class="rank">Prince</div>
+    <h3>Sam</h3>
+    <p>A distinguished warrior whose humor abilities remain the subject of the town.</p>
+    <div class="card-open-hint">Inspect Dossier ↗</div>
 </article>
 
-<article class="squad-card">
-<div class="crest">♜</div>
-<div class="rank">The Guardian</div>
-<h3>Roberto</h3>
-<p>
-Defender of the fellowship, protector of the ridiculous,
-and witness to the events that should never have happened.
-</p>
+<article class="squad-card" tabindex="0" role="button"
+aria-label="Inspect Roberto, the Guardian" data-character="roberto">
+    <div class="crest">♜</div>
+    <div class="rank">The Guardian</div>
+    <h3>Roberto</h3>
+    <p>Defender of the fellowship, protector of the ridiculous, and witness to the events that should never have happened.</p>
+    <div class="card-open-hint">Inspect Dossier ↗</div>
 </article>
 
 </div>
@@ -843,7 +1170,59 @@ Next →
 
 </section>
 
-<!-- NEW SONG PAGE -->
+<!-- BAT IMAGE REVEAL -->
+
+<section id="comic-reveal" hidden>
+    <img class="comic-bat" id="comic-bat" src="images/Bat.jpg" alt="">
+
+    <audio id="comic-audio" preload="auto">
+        <source src="images/2026-11-27 23-28-40.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="comic-reverse-audio" preload="auto">
+        <source src="images/soundtools-reversed-1795845394149.mp3" type="audio/mpeg">
+    </audio>
+</section>
+
+<!-- CHARACTER DOSSIER OVERLAY -->
+
+<section id="character-dossier" hidden aria-modal="true" role="dialog"
+aria-labelledby="dossier-name">
+
+<div class="dossier-panel">
+
+<button class="dossier-close" id="dossier-close">✕ Close</button>
+
+<div class="dossier-crest" id="dossier-crest">⚔</div>
+
+<div class="dossier-eyebrow">OFFICIAL FELLOWSHIP RECORD</div>
+
+<h1 class="dossier-name" id="dossier-name">Lucas</h1>
+
+<div class="dossier-title" id="dossier-title">The Founder</div>
+
+<hr class="dossier-divider">
+
+<p class="dossier-description" id="dossier-description"></p>
+
+<h3 class="dossier-section-title">CHARACTER RECORD</h3>
+
+<div class="dossier-stats" id="dossier-stats"></div>
+
+<h3 class="dossier-section-title">KNOWN ABILITIES</h3>
+
+<div id="dossier-abilities"></div>
+
+<div class="dossier-quote" id="dossier-quote"></div>
+
+<button class="dossier-return" id="dossier-return">
+Return to the Fellowship
+</button>
+
+</div>
+</section>
+
+<!-- SONG PAGE -->
 
 <section id="song-screen" hidden>
 
@@ -857,9 +1236,7 @@ Next →
 
 <div class="song-ornament">✦</div>
 
-<button class="song-play-button" id="song-play">
-▶ Play
-</button>
+<button class="song-play-button" id="song-play">▶ Play</button>
 
 <p class="song-status" id="song-status">
 The music awaits.
@@ -873,7 +1250,45 @@ Return to MIDIMAN
 
 </div>
 
+<!-- FIRST: VIDEO -->
+
+<video id="final-video" preload="auto" playsinline controls>
+    <source src="images/domine.mp4" type="video/mp4">
+    Your browser does not support video.
+</video>
+
+<!-- SECOND: AUDIO -->
+
 <audio id="final-audio" preload="auto">
+    <source src="images/In the bass mid winter.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+
+</section>
+
+<!-- FINAL PAGE -->
+
+<section id="final-page" hidden>
+
+<div class="final-page-content">
+
+<div class="final-page-ornament">⚜ ━━━━━━━━━━━━━━━━━ ⚜</div>
+
+<h1>FINAL SONG IS PLAYING</h1>
+
+<p>The final offering.</p>
+
+<div class="final-page-ornament">✦</div>
+
+<div class="final-page-status">
+MIDIMAN · THE END
+</div>
+
+<div class="final-page-ornament">⚜ ━━━━━━━━━━━━━━━━━ ⚜</div>
+
+</div>
+
+<audio id="final-final-audio" preload="auto">
     <source src="images/Project Samuel.mp3" type="audio/mpeg">
     Your browser does not support audio.
 </audio>
@@ -931,7 +1346,6 @@ while (collage.children.length < 160) {
 /* IMAGE ANIMATIONS */
 
 function animateImage(img, duration) {
-
     const x = (Math.random() - .5) * 1200;
     const y = (Math.random() - .5) * 1200;
 
@@ -964,7 +1378,6 @@ const enterButton = document.getElementById('enter-button');
 const historyOption = document.getElementById('history-option');
 const musicOption = document.getElementById('music-option');
 
-// Progress tracking
 let libraryCompleted = false;
 let historyCompleted = false;
 
@@ -976,20 +1389,22 @@ function showScreen(screenId) {
 
     closeViewer();
 
-    document.querySelectorAll('main section').forEach(section => {
-        section.hidden = true;
-    });
+    if (dossier.hidden && !comicRunning) {
+        document.querySelectorAll('main section').forEach(section => {
+            section.hidden = true;
+        });
 
-    document.getElementById('madrasquad-screen').hidden = true;
-    document.getElementById('song-screen').hidden = true;
+        document.getElementById('madrasquad-screen').hidden = true;
+        document.getElementById('song-screen').hidden = true;
+        document.getElementById('final-page').hidden = true;
 
-    document.getElementById(screenId).hidden = false;
+        document.getElementById(screenId).hidden = false;
 
-    // Update unlocked options
-    historyOption.hidden = !libraryCompleted;
-    musicOption.hidden = !historyCompleted;
+        historyOption.hidden = !libraryCompleted;
+        musicOption.hidden = !historyCompleted;
 
-    window.scrollTo(0, 0);
+        window.scrollTo(0, 0);
+    }
 }
 
 enterButton.addEventListener('click', () => {
@@ -1002,12 +1417,10 @@ document.querySelectorAll('[data-next]').forEach(button => {
 
         const nextScreen = button.dataset.next;
 
-        // Unlock History after visiting Library
         if (nextScreen === 'library-screen') {
             libraryCompleted = true;
         }
 
-        // Unlock Music after visiting History
         if (nextScreen === 'history-screen') {
             historyCompleted = true;
         }
@@ -1173,6 +1586,347 @@ musicFinalNext.addEventListener('click', () => {
     }
 });
 
+/* CHARACTER DATA */
+
+const characters = {
+
+    lucas: {
+        name: "Lucas",
+        crest: "⚔",
+        title: "The Founder · Creator of the Madrasquad",
+        description:
+            "Without the person typing this very message, then the person who made this wouldn't exist.",
+        stats: [
+            ["Rank", "Founder"],
+            ["Allegiance", "The Madrasquad"],
+            ["Territory", "The bass section"],
+            ["Specialization", "Music and sometimes a good joke"],
+            ["Authority", "Supreme"],
+        ],
+        abilities: [],
+        quote: '"The supreme art of war is to subdue the enemy without fighting - Sun Tzu"'
+    },
+
+    sam: {
+        name: "Sam",
+        crest: "♛",
+        title: "The Prince · Heir to the throne",
+        description:
+            "A funny, little man who's only goal is to WIN THE BET OF IRANIAN RIAL!!",
+        stats: [
+            ["Rank", "Prince"],
+            ["Territory", "The the bass section but closer to the tenors"],
+            ["Specialization", "Humor"],
+            ["Authority", "The greatest (Besides the king, of course)"],
+        ],
+        abilities: [],
+        quote: '"There are... more than 4 people in the world."'
+    },
+
+    roberto: {
+        name: "Roberto",
+        crest: "♜",
+        title: "The Guardian · Defender of the Madrasquad",
+        description:
+            "A person who is always trying to keep the balance. Even if it means upsetting it.",
+        stats: [
+            ["Rank", "Guardian"],
+            ["Allegiance", "The Madrasquad"],
+            ["Territory", "The baritone section"],
+            ["Specialization", "Defense & offense"],
+        ],
+        abilities: [],
+        quote: '"well butter my balls and slap my biscuits"'
+    }
+
+};
+
+/* BAT IMAGE AND AUDIO REVEALS */
+
+const comicReveal = document.getElementById('comic-reveal');
+const comicBat = document.getElementById('comic-bat');
+
+const comicAudio = document.getElementById('comic-audio');
+const comicReverseAudio = document.getElementById('comic-reverse-audio');
+
+let comicRunning = false;
+let comicCharacterId = null;
+let comicMode = null;
+let comicAnimation = null;
+
+function runBatSequence(audio, direction, onComplete) {
+
+    audio.pause();
+    audio.currentTime = 0;
+
+    comicBat.style.transform = 'rotate(0deg) scale(1)';
+
+    if (comicAnimation) {
+        comicAnimation.cancel();
+        comicAnimation = null;
+    }
+
+    const begin = () => {
+
+        const duration = audio.duration && Number.isFinite(audio.duration)
+            ? audio.duration
+            : 4;
+
+        const finalRotation = 1440 * direction;
+        const opening = direction === 1;
+
+        const keyframes = opening
+            ? [
+                {
+                    transform: 'rotate(0deg) scale(0.05)',
+                    offset: 0
+                },
+                {
+                    transform: `rotate(${finalRotation * 0.55}deg) scale(2.5)`,
+                    offset: 0.55
+                },
+                {
+                    transform: `rotate(${finalRotation}deg) scale(1)`,
+                    offset: 1
+                }
+            ]
+            : [
+                {
+                    transform: 'rotate(0deg) scale(1)',
+                    offset: 0
+                },
+                {
+                    transform: `rotate(${finalRotation * 0.55}deg) scale(2.5)`,
+                    offset: 0.55
+                },
+                {
+                    transform: `rotate(${finalRotation}deg) scale(0.05)`,
+                    offset: 1
+                }
+            ];
+
+        comicAnimation = comicBat.animate(
+            keyframes,
+            {
+                duration: duration * 1000,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+
+        audio.play().catch(error => {
+            console.log('Comic audio playback error:', error);
+            onComplete();
+        });
+    };
+
+    if (audio.readyState >= 1) {
+        begin();
+    } else {
+        audio.addEventListener('loadedmetadata', begin, { once: true });
+        audio.load();
+    }
+}
+
+/* OPENING SEQUENCE */
+
+function startComicReveal(characterId) {
+
+    if (comicRunning) return;
+
+    const character = characters[characterId];
+
+    if (!character) return;
+
+    comicRunning = true;
+    comicCharacterId = characterId;
+    comicMode = 'opening';
+
+    comicReveal.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    runBatSequence(comicAudio, 1, finishComicReveal);
+}
+
+function finishComicReveal() {
+
+    if (!comicRunning || comicMode !== 'opening') return;
+
+    const characterId = comicCharacterId;
+
+    comicRunning = false;
+    comicCharacterId = null;
+    comicMode = null;
+
+    comicAudio.pause();
+
+    if (comicAnimation) {
+        comicAnimation.cancel();
+        comicAnimation = null;
+    }
+
+    comicReveal.hidden = true;
+    comicBat.style.transform = 'rotate(0deg)';
+
+    if (characterId) {
+        openDossier(characterId);
+    }
+}
+
+/* CLOSING SEQUENCE */
+
+function startComicClosing() {
+
+    if (comicRunning) return;
+
+    comicRunning = true;
+    comicMode = 'closing';
+
+    comicReveal.hidden = false;
+    dossier.hidden = true;
+
+    document.body.style.overflow = 'hidden';
+
+    runBatSequence(comicReverseAudio, -1, finishComicClosing);
+}
+
+function finishComicClosing() {
+
+    if (!comicRunning || comicMode !== 'closing') return;
+
+    comicRunning = false;
+    comicMode = null;
+
+    comicReverseAudio.pause();
+
+    if (comicAnimation) {
+        comicAnimation.cancel();
+        comicAnimation = null;
+    }
+
+    comicReveal.hidden = true;
+    comicBat.style.transform = 'rotate(0deg)';
+
+    document.body.style.overflow = '';
+}
+
+/* AUDIO END EVENTS */
+
+comicAudio.addEventListener('ended', finishComicReveal);
+comicReverseAudio.addEventListener('ended', finishComicClosing);
+
+/* INTERACTIVE CHARACTER DOSSIERS */
+
+const dossier = document.getElementById('character-dossier');
+const dossierName = document.getElementById('dossier-name');
+const dossierTitle = document.getElementById('dossier-title');
+const dossierCrest = document.getElementById('dossier-crest');
+const dossierDescription = document.getElementById('dossier-description');
+const dossierStats = document.getElementById('dossier-stats');
+const dossierAbilities = document.getElementById('dossier-abilities');
+const dossierQuote = document.getElementById('dossier-quote');
+
+function openDossier(characterId) {
+
+    const character = characters[characterId];
+
+    if (!character) return;
+
+    dossierName.textContent = character.name;
+    dossierTitle.textContent = character.title;
+    dossierCrest.textContent = character.crest;
+    dossierDescription.textContent = character.description;
+    dossierQuote.textContent = character.quote;
+
+    dossierStats.innerHTML = '';
+
+    character.stats.forEach(stat => {
+
+        const item = document.createElement('div');
+        item.className = 'dossier-stat';
+
+        const label = document.createElement('span');
+        label.className = 'dossier-stat-label';
+        label.textContent = stat[0];
+
+        const value = document.createElement('span');
+        value.className = 'dossier-stat-value';
+        value.textContent = stat[1];
+
+        item.append(label, value);
+        dossierStats.appendChild(item);
+    });
+
+    dossierAbilities.innerHTML = '';
+
+    character.abilities.forEach(ability => {
+
+        const item = document.createElement('div');
+        item.className = 'dossier-ability';
+
+        const title = document.createElement('h4');
+        title.textContent = ability.name;
+
+        const description = document.createElement('p');
+        description.textContent = ability.description;
+
+        item.append(title, description);
+        dossierAbilities.appendChild(item);
+    });
+
+    dossier.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    document.getElementById('dossier-close').focus();
+}
+
+/* ALL DOSSIER CLOSING ACTIONS USE THE REVERSE REVEAL */
+
+function closeDossier() {
+
+    if (dossier.hidden || comicRunning) return;
+
+    startComicClosing();
+}
+
+/* FELLOWSHIP CARD CLICK = BAT IMAGE AND OPENING AUDIO */
+
+document.querySelectorAll('.squad-card').forEach(card => {
+
+    card.addEventListener('click', () => {
+        startComicReveal(card.dataset.character);
+    });
+
+    card.addEventListener('keydown', event => {
+
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            startComicReveal(card.dataset.character);
+        }
+    });
+});
+
+document.getElementById('dossier-close').addEventListener('click', closeDossier);
+document.getElementById('dossier-return').addEventListener('click', closeDossier);
+
+dossier.addEventListener('click', event => {
+    if (event.target === dossier) {
+        closeDossier();
+    }
+});
+
+document.addEventListener('keydown', event => {
+
+    if (!dossier.hidden && event.key === 'Escape') {
+        closeDossier();
+    }
+
+    if (!comicReveal.hidden && event.key === 'Escape' && comicMode === 'opening') {
+        comicAudio.pause();
+        finishComicReveal();
+    }
+});
+
 /* RETURN TO HOME FROM MADRASQUAD HEADER */
 
 function returnToHome() {
@@ -1183,13 +1937,39 @@ function returnToHome() {
     profVideo.pause();
     secondVideo.pause();
 
-    const audio = document.getElementById('final-audio');
+    comicAudio.pause();
+    comicReverseAudio.pause();
 
-    audio.pause();
-    audio.currentTime = 0;
+    if (comicAnimation) {
+        comicAnimation.cancel();
+        comicAnimation = null;
+    }
+
+    comicRunning = false;
+    comicCharacterId = null;
+    comicMode = null;
+    comicReveal.hidden = true;
+    comicBat.style.transform = 'rotate(0deg)';
+
+    finalVideo.pause();
+    finalVideo.currentTime = 0;
+
+    finalAudio.pause();
+    finalAudio.currentTime = 0;
+
+    finalFinalAudio.pause();
+    finalFinalAudio.currentTime = 0;
+
+    document.getElementById('final-page').hidden = true;
+
+    dossier.hidden = true;
 
     document.getElementById('song-screen').hidden = true;
     document.getElementById('madrasquad-screen').hidden = true;
+
+    resetSongScreen();
+
+    document.body.style.overflow = '';
 
     showScreen('home-screen');
 }
@@ -1201,31 +1981,42 @@ document.getElementById('medieval-home').addEventListener('click', returnToHome)
 document.getElementById('medieval-back').addEventListener('click', () => {
 
     document.getElementById('madrasquad-screen').hidden = true;
-
     document.getElementById('song-screen').hidden = false;
+    document.getElementById('final-page').hidden = true;
 
     window.scrollTo(0, 0);
 
     resetSongScreen();
 });
 
-/* FINAL SONG */
+/* FINAL SONG SEQUENCE */
 
+const finalVideo = document.getElementById('final-video');
 const finalAudio = document.getElementById('final-audio');
+const finalFinalAudio = document.getElementById('final-final-audio');
+
+const finalPage = document.getElementById('final-page');
 
 const songPlay = document.getElementById('song-play');
 const songHome = document.getElementById('song-home');
 const songStatus = document.getElementById('song-status');
 
-let songTimer = null;
 let songStarted = false;
+
+/* RESET ALL MEDIA FILES */
 
 function resetSongScreen() {
 
-    clearTimeout(songTimer);
+    finalVideo.pause();
+    finalVideo.currentTime = 0;
 
     finalAudio.pause();
     finalAudio.currentTime = 0;
+
+    finalFinalAudio.pause();
+    finalFinalAudio.currentTime = 0;
+
+    finalPage.hidden = true;
 
     songStarted = false;
 
@@ -1238,6 +2029,8 @@ function resetSongScreen() {
     songStatus.textContent = 'The music awaits.';
 }
 
+/* START THE VIDEO */
+
 songPlay.addEventListener('click', () => {
 
     if (songStarted) return;
@@ -1247,37 +2040,97 @@ songPlay.addEventListener('click', () => {
     songPlay.disabled = true;
     songPlay.textContent = '♫ Playing...';
 
-    songStatus.textContent = 'The song has begun. Listen closely.';
+    songStatus.textContent = 'The video has begun.';
 
-    // Start audio ONLY after the Play button is clicked.
-    finalAudio.play().then(() => {
+    finalVideo.currentTime = 0;
+    finalAudio.currentTime = 0;
 
-        // 2 minutes and 15 seconds.
-        songTimer = setTimeout(() => {
+    finalVideo.play().catch(error => {
 
-            songHome.hidden = false;
-            songStatus.textContent = 'The song is complete.';
-
-        }, 135000);
-
-    }).catch(error => {
-
-        console.log('Audio playback error:', error);
+        console.log('Video playback error:', error);
 
         songStarted = false;
         songPlay.disabled = false;
         songPlay.textContent = '▶ Play';
 
         songStatus.textContent =
-            'The song could not be played. Check the audio file path.';
+            'The video could not be played. Check the video file path.';
     });
+});
+
+/* WHEN THE VIDEO ENDS, START THE SECOND SONG */
+
+finalVideo.addEventListener('ended', () => {
+
+    songStatus.textContent = 'And now... the music continues.';
+
+    finalAudio.currentTime = 0;
+
+    finalAudio.play().then(() => {
+
+        songPlay.textContent = '♫ Audio playing...';
+
+    }).catch(error => {
+
+        console.log('Final audio playback error:', error);
+
+        songStatus.textContent =
+            'The video finished, but the audio could not be played. Check the audio file path and format.';
+
+        songPlay.hidden = true;
+        songHome.hidden = false;
+    });
+});
+
+/* WHEN THE SECOND SONG ENDS, SHOW THE FINAL PAGE */
+
+finalAudio.addEventListener('ended', () => {
+
+    songStatus.textContent = 'The song is complete.';
+
+    songPlay.hidden = true;
+    songHome.hidden = true;
+
+    /* Hide the previous song screen */
+    document.getElementById('song-screen').hidden = true;
+
+    /* Show the new final page */
+    finalPage.hidden = false;
+
+    window.scrollTo(0, 0);
+
+    /* Start the final song */
+    finalFinalAudio.currentTime = 0;
+
+    finalFinalAudio.play().then(() => {
+
+        console.log('The final song is now playing.');
+
+    }).catch(error => {
+
+        console.log('Final final audio playback error:', error);
+
+        const status = finalPage.querySelector('.final-page-status');
+
+        status.textContent =
+            'AUTOPLAY WAS BLOCKED — PLEASE CHECK YOUR BROWSER SETTINGS';
+    });
+});
+
+/* FINAL SONG ENDED */
+
+finalFinalAudio.addEventListener('ended', () => {
+
+    const status = finalPage.querySelector('.final-page-status');
+
+    status.textContent = 'THE END';
+
+    console.log('The final song has finished.');
 });
 
 /* RETURN HOME AFTER SONG */
 
 songHome.addEventListener('click', () => {
-
-    clearTimeout(songTimer);
 
     returnToHome();
 });
@@ -1324,7 +2177,10 @@ function updateViewer() {
 function closeViewer() {
 
     viewer.hidden = true;
-    document.body.style.overflow = '';
+
+    if (dossier.hidden && comicReveal.hidden) {
+        document.body.style.overflow = '';
+    }
 }
 
 previousButton.addEventListener('click', event => {
