@@ -2252,7 +2252,25 @@ document.querySelectorAll('.picture-grid').forEach(grid => {
         });
     });
 });
+/* MIDIMAN OFFLINE APP REGISTRATION */
 
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(registration => {
+                console.log("MIDIMAN offline app registered!");
+
+                registration.update();
+            })
+            .catch(error => {
+                console.error("Offline registration failed:", error);
+            });
+
+    });
+
+}
 </script>
 
 </body>
